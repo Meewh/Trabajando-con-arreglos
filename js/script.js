@@ -4,22 +4,22 @@ const strangeArray = [
   function () {
     alert("Hola soy una función en un array");
   },
-  22,
-  null,
+  typeof 22,
+  typeof null,
   "Go lang",
-  undefined,
+  typeof undefined,
   "Cobol",
   "I'm programmer",
-  -2000,
+  typeof -2000,
   "Hello world",
-  `One is ${1}`,
-  { name: "Info", lastname: "last info" },
-  () => true,
-  function showNumbers() {
+  typeof `One is ${1}`,
+  typeof { name: "Info", lastname: "last info" },
+  typeof (() => true),
+  typeof function showNumbers() {
     return "1, 2, 3, 4";
   },
   "Another String",
-  ["Hola mundo!"],
+  typeof ["Hola mundo!"],
   "b is a letter",
   "JavaScript",
 ];
@@ -35,6 +35,29 @@ function showList(array) {
     container.appendChild(li);
   });
 }
+
+document.addEventListener("DOMContentLoaded", (e) => {
+  const typeofResults = [
+    "string",
+    "number",
+    "boolean",
+    "undefined",
+    "object",
+    "function",
+    "bigint",
+    "symbol"
+  ];
+
+  const onlyRealStrings = strangeArray.filter(
+    (element) =>
+      typeof element === "string" && !typeofResults.includes(element)
+  );
+
+  const sortedStrings = onlyRealStrings.sort();
+
+  showList(sortedStrings);
+});
+
 
 document.addEventListener("DOMContentLoaded", (e) => {
   // Escribe tu solución aquí
